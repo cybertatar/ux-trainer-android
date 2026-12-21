@@ -486,8 +486,10 @@ fun HomeTabScreen(
     }
 
     if (ui.showExamIntro) {
+        val examSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
         ModalBottomSheet(
             onDismissRequest = { vm.setShowExamIntro(false) },
+            sheetState = examSheetState,
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
             Column(

@@ -7,32 +7,37 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Header row: Kegle + Streak title + Freezes badge -->
-    <LinearLayout
+    <!-- Header: circular Kegle + Streak title + Freeze badge -->
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content">
 
         <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:id="@+id/cal_widget_kegl"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
             android:contentDescription="Kegle"
-            android:scaleType="centerCrop"
-            android:src="@drawable/kegl_mint" />
+            android:scaleType="fitCenter" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:layout_weight="1"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@id/cal_widget_freeze"
+            android:layout_toEndOf="@id/cal_widget_kegl"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/cal_widget_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0 дн. подряд"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="1 день подряд"
                 android:textColor="@color/widget_ink"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -41,7 +46,9 @@
                 android:id="@+id/cal_widget_sub"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Рекорд: 0"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Рекорд: 1 дн."
                 android:textColor="@color/widget_muted"
                 android:textSize="12sp" />
         </LinearLayout>
@@ -50,62 +57,76 @@
             android:id="@+id/cal_widget_freeze"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:background="@drawable/widget_badge_pill"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
+            android:paddingVertical="5dp"
             android:text="❄ 1"
             android:textColor="@color/widget_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
-    </LinearLayout>
+    </RelativeLayout>
 
-    <!-- Weekday labels -->
+    <!-- Inner tonal calendar surface -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="12dp"
-        android:orientation="horizontal">
-
-        <TextView android:id="@+id/wd_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пн" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вт" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Ср" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Чт" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пт" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Сб" android:textColor="@color/widget_muted" android:textSize="11sp" />
-        <TextView android:id="@+id/wd_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вс" android:textColor="@color/widget_muted" android:textSize="11sp" />
-    </LinearLayout>
-
-    <!-- Row 1: Previous week (7 days) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_inner_surface"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp">
 
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_0" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_1" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_2" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_3" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_4" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_5" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_6" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-    </LinearLayout>
+        <!-- Weekday header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-    <!-- Row 2: Current week (7 days) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+            <TextView android:id="@+id/wd_0" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пн" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вт" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Ср" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Чт" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Пт" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_5" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Сб" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:id="@+id/wd_6" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="Вс" android:textColor="@color/widget_muted" android:textSize="11sp" android:textStyle="bold" />
+        </LinearLayout>
 
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_7" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_8" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_9" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_10" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_11" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_12" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
-        <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_13" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+        <!-- Row 1: Previous week -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_0" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_1" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_2" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_3" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_4" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_5" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_6" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+        </LinearLayout>
+
+        <!-- Row 2: Current week -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_7" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_8" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_9" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_10" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_11" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_12" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+            <FrameLayout android:layout_width="0dp" android:layout_height="28dp" android:layout_weight="1"><TextView android:id="@+id/day_13" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="center" android:background="@drawable/widget_dot_empty" android:gravity="center" android:textSize="11sp" android:textStyle="bold" /></FrameLayout>
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

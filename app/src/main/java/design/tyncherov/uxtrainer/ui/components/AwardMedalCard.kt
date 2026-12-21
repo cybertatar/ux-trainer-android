@@ -183,9 +183,11 @@ fun AwardDetailSheet(
     var rotY by remember { mutableFloatStateOf(0f) }
     val density = LocalDensity.current.density
     val successCol = BrandColors.adaptiveSuccess()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
         Column(

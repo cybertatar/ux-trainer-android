@@ -6,6 +6,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Rect
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import design.tyncherov.uxtrainer.MainActivity
@@ -47,6 +53,39 @@ object WidgetUpdater {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
     }
+
+    internal fun circularKeglBitmap(context: Context, presetId: String, sizePx: Int = 144): Bitmap {
+        val resId = when (presetId) {
+            "kegl-sky", "kegl-blue" -> R.drawable.kegl_blue
+            "kegl-lemon", "kegl-yellow", "kegl-peach" -> R.drawable.kegl_yellow
+            "kegl-night", "kegl-lavender", "kegl-rose" -> R.drawable.kegl_night
+            else -> R.drawable.kegl_mint
+        }
+        val src = BitmapFactory.decodeResource(context.resources, resId)
+        val out = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val clip = Path().apply { addCircle(sizePx / 2f, sizePx / 2f, sizePx / 2f, Path.Direction.CW) }
+        canvas.clipPath(clip)
+        if (src != null) {
+            val paint = Paint().apply {
+                isFilterBitmap = false
+                isAntiAlias = false
+            }
+            canvas.drawBitmap(src, null, Rect(0, 0, sizePx, sizePx), paint)
+        }
+        return out
+    }
+
+    internal fun ruDaysWord(n: Int): String {
+        val mod100 = n % 100
+        val mod10 = n % 10
+        return when {
+            mod100 in 11..14 -> "дней"
+            mod10 == 1 -> "день"
+            mod10 in 2..4 -> "дня"
+            else -> "дней"
+        }
+    }
 }
 
 class StreakWidgetProvider : AppWidgetProvider() {
@@ -64,17 +103,26 @@ class StreakWidgetProvider : AppWidgetProvider() {
             val answeredToday = saved.dailyHistory[today]?.answers ?: streak.dailyAnsweredCount
             val goal = streak.dailyGoal.coerceAtLeast(1)
             val pct = ((answeredToday.toFloat() / goal) * 100f).toInt().coerceIn(0, 100)
+            val goalDone = answeredToday >= goal
 
-            val streakLabel = if (isEn) "${streak.current} d" else "${streak.current} дн."
-            val subLabel = if (answeredToday >= goal) {
-                if (isEn) "Goal done!" else "Цель закрыта!"
+            val unit = if (isEn) (if (streak.current == 1) "day" else "days") else WidgetUpdater.ruDaysWord(streak.current)
+            val caption = if (isEn) "Practice streak" else "Серия практики"
+            val subLabel = if (goalDone) {
+                if (isEn) "Daily goal done" else "Цель на сегодня закрыта"
             } else {
-                if (isEn) "Today: $answeredToday/$goal" else "Сегодня: $answeredToday/$goal"
+                if (isEn) "Today: $answeredToday of $goal" else "Сегодня: $answeredToday из $goal"
             }
 
+            val keglBmp = WidgetUpdater.circularKeglBitmap(context, saved.avatarPreset)
+            val subColor = ContextCompat.getColor(context, if (goalDone) R.color.widget_success else R.color.widget_ink)
+
             val views = RemoteViews(context.packageName, R.layout.widget_streak_small).apply {
-                setTextViewText(R.id.widget_streak_number, streakLabel)
+                setImageViewBitmap(R.id.widget_kegl_icon, keglBmp)
+                setTextViewText(R.id.widget_streak_number, streak.current.toString())
+                setTextViewText(R.id.widget_streak_unit, unit)
+                setTextViewText(R.id.widget_streak_caption, caption)
                 setTextViewText(R.id.widget_streak_subtitle, subLabel)
+                setTextColor(R.id.widget_streak_subtitle, subColor)
                 setTextViewText(R.id.widget_freeze_badge, "❄ ${streak.freezesAvailable}")
                 setProgressBar(R.id.widget_goal_progress, 100, pct, false)
                 setOnClickPendingIntent(R.id.widget_streak_root, WidgetUpdater.launchPendingIntent(context, openCalendar = false))
@@ -106,12 +154,12 @@ class CalendarWidgetProvider : AppWidgetProvider() {
             val streak = StreakEngine.normalized(saved.streak, todayKey)
             val isEn = saved.language.resolvedCode() == "en"
 
-            val title = if (isEn) "${streak.current} day streak" else "${streak.current} дн. подряд"
+            val title = if (isEn) "${streak.current} day streak"
+            else "${streak.current} ${WidgetUpdater.ruDaysWord(streak.current)} подряд"
             val sub = if (isEn) "Best: ${streak.best} d" else "Рекорд: ${streak.best} дн."
             val weekdays = if (isEn) listOf("Mo", "Tu", "We", "Th", "Fr", "Sa", "Su")
             else listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
 
-            // Start from Monday of previous week -> 14 days (previous week + current week)
             val thisMonday = todayDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
             val startMonday = thisMonday.minusWeeks(1)
 
@@ -119,8 +167,10 @@ class CalendarWidgetProvider : AppWidgetProvider() {
             val primaryColor = ContextCompat.getColor(context, R.color.widget_primary)
             val inkColor = ContextCompat.getColor(context, R.color.widget_ink)
             val mutedColor = ContextCompat.getColor(context, R.color.widget_muted)
+            val keglBmp = WidgetUpdater.circularKeglBitmap(context, saved.avatarPreset)
 
             val views = RemoteViews(context.packageName, R.layout.widget_calendar_large).apply {
+                setImageViewBitmap(R.id.cal_widget_kegl, keglBmp)
                 setTextViewText(R.id.cal_widget_title, title)
                 setTextViewText(R.id.cal_widget_sub, sub)
                 setTextViewText(R.id.cal_widget_freeze, "❄ ${streak.freezesAvailable}")
