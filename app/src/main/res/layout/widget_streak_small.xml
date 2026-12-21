@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="15dp">
+    android:padding="13dp">
 
     <!-- Top bar: squircle Kegle on left, freeze pill pinned right -->
     <RelativeLayout
@@ -14,8 +14,8 @@
 
         <ImageView
             android:id="@+id/widget_kegl_icon"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:contentDescription="Kegle"
@@ -57,13 +57,13 @@
                 android:includeFontPadding="false"
                 android:text="1"
                 android:textColor="@color/widget_ink"
-                android:textSize="36sp"
+                android:textSize="30sp"
                 android:textStyle="bold" />
 
             <ImageView
                 android:id="@+id/widget_flame_icon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:layout_marginStart="5dp"
                 android:contentDescription="Streak"
                 android:src="@drawable/ic_widget_flame" />
