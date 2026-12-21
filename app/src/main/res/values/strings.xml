@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">UX Trainer</string>
+    <string name="widget_streak_label">UX Trainer: Стрик</string>
+    <string name="widget_streak_desc">Текущий стрик, дневная цель и кот Кегль</string>
+    <string name="widget_calendar_label">UX Trainer: Календарь</string>
+    <string name="widget_calendar_desc">Активность за 2 недели, стрик и заморозки</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UX Trainer</string>
+    <string name="widget_streak_label">UX Trainer: Streak</string>
+    <string name="widget_streak_desc">Current streak, daily goal, and Kegle</string>
+    <string name="widget_calendar_label">UX Trainer: Calendar</string>
+    <string name="widget_calendar_desc">2-week activity calendar, streak, and freezes</string>
+</resources>

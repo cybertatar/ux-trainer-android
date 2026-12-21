@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/cybertatar/ux-trainer-android/releases/latest">
-    <img src="https://img.shields.io/badge/Скачать_APK-v1.0.0-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
+    <img src="https://img.shields.io/badge/Скачать_APK-v1.1.0-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
   </a>
   <a href="https://t.me/uxuitrainer_bot">
     <img src="https://img.shields.io/badge/Telegram_Mini_App-@uxuitrainer__bot-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Mini App" />
@@ -35,6 +35,7 @@
 - **Профиль, 12 коллекционных 3D-наград и 6-осевой радар навыков**: награды можно крутить пальцем, а профилем и результатами квиза делиться красивой карточкой.
 - **Экзамен по теории UX**: 50 вопросов по всем 25 темам для честной проверки теоретической базы и обновления радара навыков.
 - **Живая синхронизация с Telegram**: если ты уже занимаешься в [`@uxuitrainer_bot`](https://t.me/uxuitrainer_bot) или в iOS-версии, стрик, календарь, ответы и прочитанные уроки подтянутся за пару секунд.
+- **Виджеты на рабочий стол**: два двуязычных (RU/EN) виджета в стиле Material 3: компактный **«Стрик» (2×2)** с Кеглем и прогрессом дневной цели и большой **«Календарь» (4×2)** с активностью за 2 недели. Обновляются автоматически после каждого ответа, урока или синхронизации.
 - **Работает оффлайн**: весь учебник, вопросы и иллюстрации зашиты внутрь приложения.
 
 ---
@@ -45,11 +46,11 @@
 
 ### Шаг 1. Скачай свежий APK
 
-Открой страницу [Releases](https://github.com/cybertatar/ux-trainer-android/releases/latest) прямо с телефона и скачай файл **`UXTrainer-v1.0.0.apk`**.
+Открой страницу [Releases](https://github.com/cybertatar/ux-trainer-android/releases/latest) прямо с телефона и скачай файл **`UXTrainer-v1.1.0.apk`**.
 
 ### Шаг 2. Разреши установку из браузера (если Android спросит)
 
-1. Нажми на скачанный файл `UXTrainer-v1.0.0.apk` в шторке уведомлений или в приложении «Файлы» (папка **Downloads / Загрузки**).
+1. Нажми на скачанный файл `UXTrainer-v1.1.0.apk` в шторке уведомлений или в приложении «Файлы» (папка **Downloads / Загрузки**).
 2. Если Android покажет предупреждение «В целях безопасности на телефоне запрещена установка приложений из этого источника», нажми **Настройки** и включи тумблер **Разрешить установку из этого источника** для своего браузера (Chrome, Telegram или Файлы).
 3. Вернись назад и нажми **Установить**.
 

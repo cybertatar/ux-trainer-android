@@ -334,6 +334,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                     illustrations = illustrations,
                 )
             }
+            design.tyncherov.uxtrainer.widget.WidgetUpdater.updateAll(getApplication())
         }
     }
 
@@ -444,6 +445,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun updateProgress(transform: (UserProgress) -> UserProgress) {
         val next = transform(_state.value.progress)
         _state.update { it.copy(progress = next) }
-        viewModelScope.launch { store.save(next) }
+        viewModelScope.launch {
+            store.save(next)
+            design.tyncherov.uxtrainer.widget.WidgetUpdater.updateAll(getApplication())
+        }
     }
 }

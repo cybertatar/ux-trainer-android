@@ -51,6 +51,10 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleDeepLink(intent: Intent?) {
+        if (intent?.getBooleanExtra(design.tyncherov.uxtrainer.widget.WidgetUpdater.EXTRA_OPEN_CALENDAR, false) == true) {
+            vm.openOverlay(OverlayScreen.Calendar)
+            return
+        }
         val data = intent?.data ?: return
         if (data.scheme == "uxtrainer" && data.host == "link") {
             data.getQueryParameter("code")?.let { vm.handleDeepLinkCode(it) }
