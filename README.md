@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/cybertatar/ux-trainer-android/releases/latest">
-    <img src="https://img.shields.io/badge/Скачать_APK-v1.1.1-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
+    <img src="https://img.shields.io/badge/Скачать_APK-v1.1.2-2563EB?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK" />
   </a>
   <a href="https://t.me/uxuitrainer_bot">
     <img src="https://img.shields.io/badge/Telegram_Mini_App-@uxuitrainer__bot-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Mini App" />
@@ -46,11 +46,11 @@
 
 ### Шаг 1. Скачай свежий APK
 
-Открой страницу [Releases](https://github.com/cybertatar/ux-trainer-android/releases/latest) прямо с телефона и скачай файл **`UXTrainer-v1.1.1.apk`**.
+Открой страницу [Releases](https://github.com/cybertatar/ux-trainer-android/releases/latest) прямо с телефона и скачай файл **`UXTrainer-v1.1.2.apk`**.
 
 ### Шаг 2. Разреши установку из браузера (если Android спросит)
 
-1. Нажми на скачанный файл `UXTrainer-v1.1.1.apk` в шторке уведомлений или в приложении «Файлы» (папка **Downloads / Загрузки**).
+1. Нажми на скачанный файл `UXTrainer-v1.1.2.apk` в шторке уведомлений или в приложении «Файлы» (папка **Downloads / Загрузки**).
 2. Если Android покажет предупреждение «В целях безопасности на телефоне запрещена установка приложений из этого источника», нажми **Настройки** и включи тумблер **Разрешить установку из этого источника** для своего браузера (Chrome, Telegram или Файлы).
 3. Вернись назад и нажми **Установить**.
 

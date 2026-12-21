@@ -105,21 +105,23 @@ class StreakWidgetProvider : AppWidgetProvider() {
             val pct = ((answeredToday.toFloat() / goal) * 100f).toInt().coerceIn(0, 100)
             val goalDone = answeredToday >= goal
 
-            val unit = if (isEn) (if (streak.current == 1) "day" else "days") else WidgetUpdater.ruDaysWord(streak.current)
-            val caption = if (isEn) "Practice streak" else "Серия практики"
-            val subLabel = if (goalDone) {
-                if (isEn) "Daily goal done" else "Цель на сегодня закрыта"
+            val caption = if (isEn) {
+                "${streak.current} ${if (streak.current == 1) "day" else "days"} in a row"
             } else {
-                if (isEn) "Today: $answeredToday of $goal" else "Сегодня: $answeredToday из $goal"
+                "${streak.current} ${WidgetUpdater.ruDaysWord(streak.current)} подряд"
+            }
+            val subLabel = if (goalDone) {
+                if (isEn) "✓ Goal met" else "✓ Цель закрыта"
+            } else {
+                if (isEn) "Today $answeredToday/$goal" else "Сегодня $answeredToday/$goal"
             }
 
             val keglBmp = WidgetUpdater.circularKeglBitmap(context, saved.avatarPreset)
-            val subColor = ContextCompat.getColor(context, if (goalDone) R.color.widget_success else R.color.widget_ink)
+            val subColor = ContextCompat.getColor(context, if (goalDone) R.color.widget_success else R.color.widget_muted)
 
             val views = RemoteViews(context.packageName, R.layout.widget_streak_small).apply {
                 setImageViewBitmap(R.id.widget_kegl_icon, keglBmp)
                 setTextViewText(R.id.widget_streak_number, streak.current.toString())
-                setTextViewText(R.id.widget_streak_unit, unit)
                 setTextViewText(R.id.widget_streak_caption, caption)
                 setTextViewText(R.id.widget_streak_subtitle, subLabel)
                 setTextColor(R.id.widget_streak_subtitle, subColor)
